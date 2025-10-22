@@ -1,0 +1,68 @@
+<% layout("/layouts/boil") -%>
+<div class="row">
+    <div class="col-8 offset-2 mt-3">
+        <h3><%= listing.title %></h3>
+     </div>   
+        <div class="card col-6 offset-2  listing-card">
+            <img src="<%= listing.image.url%>" class="card-img-top show-img" alt="listing">
+            <div class="card-body">
+                <i>Owner by:-<%= listing.owner.username %></i>
+            <p class="card-text">
+                <%=listing.description %> <br>
+            </p>
+            <p class="card-text">
+               &#8377;<%=listing.price %>
+            </p>
+               <br>
+               <p class="card-text">
+               <%=listing.location%> 
+             </p><br>
+            <p class="card-text">
+               <%=listing.country %>
+            </p>
+            </div> 
+        </div>
+       
+    <div class="col-1">
+        <a href="/listings/<%= listing._id %>/edit" class="btn btn-danger">Edit</a>
+        </div>
+        <div class="col-1">
+        <form method="post" action="/listings/<%=listing._id %>?_method=DELETE">
+           <button class="btn btn-dark">Delete</button> 
+        </form>
+    </div>
+    <div class="col-8 offset-2">
+        <h4>Leave a Review</h4>
+        <form action="/listings/<%= listing.id %>/reviews" method="post">
+            <div class="mb-3 mt-3">
+                <label for="rating" class="form-label">Rating</label>
+                <input type="range" min="1" max="5" id="rating" name="review[rating]" class="form-range">
+
+            </div>
+            <label for="" class="form-label">comments</label>
+            <textarea name="review[comment] id="" class="form-control"></textarea><br>
+            <button class="btn btn-outline-dark">submit</button>
+            </form>
+            <br>
+        <b><p>All Reviews</p></b>
+        <div class="row">
+        <ul>
+            <% for(review of listing.reviews){ %>
+                
+                 <div class="card col-6 ms-3 mb-3">
+                    <div class="card-body">
+                <h5 class="card-title">mohammad</h5>
+                <p class="card-text"><%= review.comment %></p>
+                <p class="card-text"><%= review.rating %>start</p>
+                <form method="post" class="mb-3" action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE">
+                    <button class="btn btn-sm  btn-dark">Delete</button>
+                </form>
+            </div>
+         
+                </div>
+                
+                <% } %>
+        </ul>
+    </div>
+    </div>
+</div>

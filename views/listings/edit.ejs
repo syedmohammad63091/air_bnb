@@ -1,0 +1,56 @@
+<% layout("/layouts/boil") -%>
+<>
+    <div class="row mt-3">
+        <div class="col-8 offset-2">
+    <h3>Edit your listing</h3>
+    <form method="post" action="/listings/<%= listing._id %>?_method=PUT" novalidate class="needs-validation" enctype="multipart/form-data">
+    <div class="mb-3">
+        <label for="title" class="form-label">title</label>
+        <input name="listing[title]" value="<%= listing.title %>" class="form-control"  type="text">
+        
+    </div>
+    <div  class="mb-3">
+        <label for="" class="form-label">enter your description</label>
+        <textarea class="form-control" name ="listing[description]"  type="text"><%= listing.description %>" </textarea>
+       
+    </div>
+
+
+
+    <div class="mb-3">
+       ORGINAL LISTING IMAGE  <br>
+       <img src="<%= listing.image.url %>" alt=""  width="30%"  >
+    </div>
+
+
+
+     <div>
+        <label class="form-label" for="">New Image Link</label>
+        <input class="form-control" name="listing[image]" value="" type="file" required>
+    </div>
+       
+      <div class="row">
+        
+    <div  class="mb-3 col-md-4">
+        <label for="" class="form-label">enter your price</label>
+        <input class="form-control" name="listing[price]" value="<%= listing.price %>"  type="number">
+       
+    </div>
+
+    <div  class="mb-3 col-md-8">
+        <div class="col-8">
+        <label for="" class="form-label">enter your country</label>
+        <input type="text" class="form-control" name="listing[country]" value="<%= listing.country %>" >
+    </div>
+    </div>
+</div>
+    <div  class="mb-3">
+        <label class="form-label" for="">enter your location</label>
+        <input class="form-control" type="text" name="listing[location] " value="<%= listing.location %>" >
+        
+     </div>
+       <button class="btn btn-dark edit-btn">Edit</button>
+     </form> 
+    </div>
+</div>
+</body>

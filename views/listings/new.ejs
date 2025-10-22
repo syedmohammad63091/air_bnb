@@ -1,0 +1,82 @@
+<% layout("/layouts/boil") -%>
+<body>
+  <div class="row">
+    <div class="col-8 offset-2">
+      <br /><br />
+      <h3>Create a New Listing</h3>
+      <form
+        method="POST"
+        action="/listings"
+        class="needs-validation"
+        enctype="multipart/form-data">
+        <div class="mb-3">
+          <label for="title" class="form-label">Title</label>
+          <input
+            name="listing[title]"
+            placeholder="enter title"
+            type="text"
+            class="form-control"
+            required />
+          <div class="valid-feedback">Looks good!</div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="description">enter description</label>
+          <textarea
+            name="listing[description]"
+            placeholder="enter description"
+            required
+            type="text"
+            class="form-control">
+          </textarea>
+        </div>
+      
+        <div class="mb-3">
+          <label for="image" class="form-label">Upload Listing Image</label>
+          <input
+            name="listing[image]"
+            type="file"
+            class="form-control" />
+        </div>
+
+
+        <div class="row">
+          <div class="mb-3 col-4">
+            <div class="mb-3">
+              <label class="form-label" for="price">enter price</label>
+              <input
+                name="listing[price]"
+                placeholder="enter price"
+                type="text"
+                required
+                class="form-control" />
+            </div>
+          </div>
+          <div class="col-8">
+            <div class="mb-3">
+              <label class="form-label" for="country">enter your country</label>
+              <input
+                type="text"
+                name="listing[country]"
+                required
+                placeholder="enter your country name "
+                class="form-control" />
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="location">enter your locations</label>
+          <input
+            type="text"
+            required
+            name="listing[location] "
+            placeholder="enter your location"
+            class="form-control" />
+        </div>
+        <br /><br />
+        <button class="btn btn-dark add-btn">Add</button>
+      </form>
+    </div>
+  </div>
+</body>
